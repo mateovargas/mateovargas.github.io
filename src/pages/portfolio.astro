@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="Portfolio" active="Portfolio" description="Games, web apps and command-line tools by Mateo Vargas.">
+  <ul class="grid gap-6 sm:grid-cols-2">
+    {projects.map((project) => <ProjectCard project={project} />)}
+  </ul>
+</BaseLayout>

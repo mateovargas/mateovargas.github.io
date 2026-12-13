@@ -1,0 +1,121 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import iceland from '../assets/images/iceland_one.png';
+import glasgow from '../assets/images/glasgow_one.png';
+import edinburghRain from '../assets/images/edi_one.jpg';
+import edinburghFog from '../assets/images/edi_two.jpg';
+import sanDiego from '../assets/images/san_diego_one.png';
+import holland from '../assets/images/holland_two.png';
+
+const photos = [
+  { src: iceland, title: 'Blue Lagoon', caption: 'Keflavík, Iceland. August 27th, 2017.' },
+  { src: glasgow, title: 'Kelvingrove Museum of Art', caption: 'Glasgow, Scotland. June 16th, 2017.' },
+  { src: edinburghRain, title: 'Smoking in the Rain', caption: 'Edinburgh, Scotland. August 5th, 2017.' },
+  { src: edinburghFog, title: 'Fog', caption: 'Edinburgh, Scotland. July 19th, 2017.' },
+  { src: sanDiego, title: 'Sunset', caption: 'San Diego, California. September 14th, 2017.' },
+  { src: holland, title: 'Windmills', caption: 'Netherlands. April 5th, 2017.' },
+];
+---
+
+<BaseLayout title="Photography" active="Portfolio" description="Travel photography by Mateo Vargas." image={iceland}>
+  <section class="relative" aria-roledescription="carousel" aria-label="Photographs">
+    <ol id="slides" class="flex snap-x snap-mandatory overflow-x-auto scroll-smooth bg-ink [scrollbar-width:none]">
+      {
+        photos.map((photo, i) => (
+          <li
+            class="w-full shrink-0 snap-center"
+            aria-roledescription="slide"
+            aria-label={`${i + 1} of ${photos.length}`}
+          >
+            <figure class="relative">
+              <Image
+                src={photo.src}
+                alt={`${photo.title}. ${photo.caption}`}
+                widths={[480, 800, 1200]}
+                sizes="(min-width: 1024px) 760px, 100vw"
+                loading={i === 0 ? 'eager' : 'lazy'}
+                class="aspect-[3/2] w-full object-cover"
+              />
+              <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 to-transparent px-6 pb-10 pt-12 text-center text-white">
+                <span class="block font-serif text-2xl">{photo.title}</span>
+                <span class="text-base">{photo.caption}</span>
+              </figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ol>
+
+    <button type="button" data-dir="-1" class="carousel-btn left-2" aria-label="Previous photo">&#8249;</button>
+    <button type="button" data-dir="1" class="carousel-btn right-2" aria-label="Next photo">&#8250;</button>
+
+    <div class="absolute inset-x-0 bottom-3 flex justify-center gap-2">
+      {
+        photos.map((photo, i) => (
+          <button
+            type="button"
+            data-index={i}
+            class="dot size-3 rounded-full border border-white bg-white/30 aria-[current=true]:bg-white"
+            aria-label={`Show photo ${i + 1}: ${photo.title}`}
+            aria-current={i === 0 ? 'true' : undefined}
+          />
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  @reference '../styles/global.css';
+  .carousel-btn {
+    @apply absolute top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-ink/60 text-3xl leading-none text-white transition-colors hover:bg-cyan hover:text-ink;
+  }
+  #slides::-webkit-scrollbar {
+    display: none;
+  }
+</style>
+
+<script>
+  const track = document.getElementById('slides')!;
+  const slides = [...track.children] as HTMLElement[];
+  const dots = [...document.querySelectorAll<HTMLButtonElement>('.dot')];
+  let current = 0;
+
+  const goTo = (i: number) => {
+    current = (i + slides.length) % slides.length;
+    track.scrollTo({ left: slides[current].offsetLeft });
+  };
+
+  // Keep the dots in sync however the user scrolls (buttons, swipe, keyboard).
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        current = slides.indexOf(entry.target as HTMLElement);
+        dots.forEach((d, i) =>
+          i === current ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'),
+        );
+      }
+    },
+    { root: track, threshold: 0.6 },
+  );
+  slides.forEach((s) => observer.observe(s));
+
+  document.querySelectorAll<HTMLButtonElement>('[data-dir]').forEach((btn) =>
+    btn.addEventListener('click', () => goTo(current + Number(btn.dataset.dir))),
+  );
+  dots.forEach((dot) => dot.addEventListener('click', () => goTo(Number(dot.dataset.index))));
+
+  // Auto-advance like the old Bootstrap carousel, unless the user prefers less motion
+  // or is interacting with it.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const carousel = track.parentElement!;
+    let paused = false;
+    for (const [on, off] of [['mouseenter', 'mouseleave'], ['focusin', 'focusout']]) {
+      carousel.addEventListener(on, () => (paused = true));
+      carousel.addEventListener(off, () => (paused = false));
+    }
+    setInterval(() => !paused && !document.hidden && goTo(current + 1), 5000);
+  }
+</script>

@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #0b0c10;
+  --color-night: #1f2833;
+  --color-mist: #c5c6c7;
+  --color-cyan: #66fcf1;
+  --color-teal: #45a29e;
+  --color-teal-deep: #1d5754;
+  --color-link: #174744;
+
+  --font-serif: Georgia, 'Times New Roman', Times, serif;
+  --font-sans: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  --font-pixel: 'eight-bit', ui-monospace, monospace;
+}
+
+@font-face {
+  font-family: 'eight-bit';
+  src: url('/fonts/eight-bit.ttf') format('truetype');
+  font-display: swap;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-cyan);
+    outline-offset: 2px;
+  }
+}
+
+/* Running text inside the light content panels. */
+@layer components {
+  .prose-site {
+    @apply text-lg leading-8 text-night;
+  }
+  .prose-site p + p {
+    @apply mt-5;
+  }
+  .prose-site a {
+    @apply font-semibold text-link underline decoration-teal decoration-2 underline-offset-2 hover:text-teal-deep hover:decoration-cyan;
+  }
+  .prose-site blockquote {
+    @apply border-l-4 border-cyan pl-5 italic;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ExternalLink from '../components/ExternalLink.astro';
+import game from '../assets/images/game.png';
+import gameTwo from '../assets/images/gametwo.png';
+---
+
+<BaseLayout
+  title="Dissertation"
+  heading="Discrete SIR Games for Understanding Epidemics"
+  active="Portfolio"
+  description="Xenoplague: a Unity game built for an MSc dissertation at the University of Edinburgh to teach the SIR model of epidemics."
+  image={game}
+>
+  <div class="prose-site space-y-6">
+    <iframe
+      src="https://itch.io/embed-upload/649933?color=333333"
+      title="Playable Xenoplague prototype on itch.io"
+      allowfullscreen
+      loading="lazy"
+      class="aspect-[10/9] w-full max-w-[500px] border-0 bg-ink"></iframe>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <Image src={game} alt="Xenoplague gameplay screenshot" widths={[400, 800]} sizes="(min-width: 640px) 50vw, 100vw" />
+      <Image src={gameTwo} alt="Xenoplague infection spread screenshot" widths={[400, 800]} sizes="(min-width: 640px) 50vw, 100vw" />
+    </div>
+
+    <div>
+      <p>
+        This project was completed under the requirements for graduation with a Master of Science in Computer Science at
+        the University of Edinburgh and was submitted on August 15th, 2017. As of October 20th, 2017, it has been
+        accepted as a Master's Thesis. This project was completed in the Unity IDE over the course of two months. All art
+        assets were acquired off the Unity Asset Store. The current prototype can be accessed via
+        <ExternalLink href="https://mateovargas.itch.io/discrete-sir-games-for-understanding-epidemics">itch.io</ExternalLink>.
+      </p>
+      <p>
+        The work contained within sought to develop a digital game that conveyed the core principles of the SIR model
+        for epidemics and improve the learning outcomes for students when learning this model. Initial work resulted in a
+        simple C# script that simulated the SIR model. This was then extended to become the central behavior in a short
+        game. Both the simple script and the model in the game were evaluated to ensure their accurate portrayal of the
+        model. The prototype for this game was then deployed to several participants in two short evaluation
+        experiments. Though neither work demonstrated a conclusive trend, the work within provides some insight into
+        creating a game that conveys information about the SIR model of epidemics. The full manuscript can be
+        <a href="/documents/dissertation.pdf" download="discrete_sir_games.pdf">downloaded here (PDF)</a>.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import { SOCIALS } from '../config';
+import ExternalLink from './ExternalLink.astro';
+import github from '../assets/icons/github.png';
+import linkedin from '../assets/icons/linkedin.png';
+import stackoverflow from '../assets/icons/stackoverflow.png';
+
+const icons = { github, linkedin, stackoverflow };
+---
+
+<aside class="h-fit border border-cyan bg-mist p-7">
+  <h2 class="mb-4 border-b-2 border-cyan pb-4 font-serif text-xl font-bold text-teal-deep">Connect with Me</h2>
+  <ul class="flex gap-3">
+    {
+      SOCIALS.map(({ href, label, icon }) => (
+        <li>
+          <ExternalLink href={href} class="block rounded transition-transform hover:scale-105">
+            <Image src={icons[icon]} alt={label} width={62} height={62} />
+          </ExternalLink>
+        </li>
+      ))
+    }
+  </ul>
+</aside>

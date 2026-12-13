@@ -1,0 +1,95 @@
+---
+import { getImage } from 'astro:assets';
+import GameLayout from '../layouts/GameLayout.astro';
+import type { Character } from '../scripts/hangman';
+import cover from '../assets/images/geralt.jpg';
+
+const images = import.meta.glob<{ default: ImageMetadata }>('../assets/images/characters/*', { eager: true });
+const img = (file: string) => {
+  const mod = images[`../assets/images/characters/${file}`];
+  if (!mod) throw new Error(`Missing hangman image: ${file}`);
+  return mod.default;
+};
+
+const roster: [name: string, file: string][] = [
+  ['Samus Aran', 'samus.jpg'],
+  ['Sonic the Hedgehog', 'sonic.jpeg'],
+  ['Mario', 'mario.jpeg'],
+  ['Pikachu', 'pikachu.png'],
+  ['Tracer', 'tracer.jpg'],
+  ['Link', 'link.jpeg'],
+  ['Princess Zelda', 'zelda.png'],
+  ['Luigi', 'luigi.jpeg'],
+  ['Megaman', 'megaman.jpeg'],
+  ['Waluigi', 'waluigi.jpg'],
+  ['Cloud Strife', 'cloud.png'],
+  ['Ryu', 'ryu.png'],
+  ['Dante', 'dante.jpg'],
+  ['Bowser', 'bowser.jpeg'],
+  ['Solid Snake', 'snake.jpg'],
+  ['Kratos', 'kratos.jpg'],
+  ['Glados', 'glados.jpeg'],
+  ['Sephiroth', 'sephiroth.jpeg'],
+  ['Geralt of Rivia', 'geralt.jpg'],
+  ['Nathan Drake', 'drake.jpg'],
+  ['Commander Shepard', 'shepard.jpeg'],
+  ['Lara Croft', 'lara.jpeg'],
+  ['Ratchet', 'ratchet.png'],
+  ['Master Chief', 'chief.jpeg'],
+  ['Marcus Fenix', 'marcus.png'],
+  ['Sly Cooper', 'sly.png'],
+];
+
+const characters: Character[] = await Promise.all(
+  roster.map(async ([name, file]) => ({
+    name,
+    image: (await getImage({ src: img(file), width: 400, format: 'webp' })).src,
+  })),
+);
+---
+
+<GameLayout
+  title="Hangman"
+  description="Guess the video game character, one letter at a time."
+  image={cover}
+  bodyClass="min-h-screen bg-black text-center font-pixel text-white"
+>
+  <main id="hangman" class="mx-auto max-w-3xl px-4 py-16" data-characters={JSON.stringify(characters)}>
+    <h1 class="my-6 text-4xl sm:text-6xl">Hangman!</h1>
+    <p data-instructions class="box text-xl sm:text-2xl" aria-live="polite">Press Space or the button below to start!</p>
+
+    <button type="button" data-start class="mx-auto my-4 block border-4 border-white px-8 py-3 text-xl hover:bg-white hover:text-black">
+      Start
+    </button>
+
+    <img data-portrait hidden alt="" class="mx-auto my-6 w-1/2 max-w-xs" />
+
+    <div data-board hidden>
+      <p data-wins class="box"></p>
+      <p data-word class="box flex flex-wrap justify-center gap-x-8 gap-y-2 text-xl uppercase tracking-[0.2em] sm:text-3xl sm:tracking-[0.3em]" role="img"></p>
+      <p data-guesses class="box"></p>
+      <p data-wrong class="box"></p>
+    </div>
+
+    <div data-keyboard hidden class="mx-auto mt-6 grid max-w-xl grid-cols-7 gap-2 sm:grid-cols-9"></div>
+  </main>
+</GameLayout>
+
+<style>
+  @reference '../styles/global.css';
+  .box {
+    @apply mx-0 my-4 border-[5px] border-white p-3 sm:m-6 sm:p-5;
+  }
+  [data-word] :global(.word) {
+    @apply whitespace-nowrap;
+  }
+  [data-keyboard] :global(button) {
+    @apply border-2 border-white py-2 text-lg uppercase hover:bg-white hover:text-black disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-white;
+  }
+</style>
+
+<script>
+  import { initHangman } from '../scripts/hangman';
+  const root = document.getElementById('hangman')!;
+  initHangman(root, JSON.parse(root.dataset.characters!));
+</script>

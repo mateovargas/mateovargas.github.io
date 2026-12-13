@@ -1,0 +1,41 @@
+---
+import Head, { type Props as HeadProps } from '../components/Head.astro';
+import Header from '../components/Header.astro';
+import Sidebar from '../components/Sidebar.astro';
+import Footer from '../components/Footer.astro';
+import type { NavLabel } from '../config';
+
+type Props = HeadProps & {
+  /** Which nav item to highlight. */
+  active?: NavLabel;
+  /** The page's visible heading. Defaults to the title. */
+  heading?: string;
+};
+
+const { active, heading, ...head } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <Head {...head} />
+  </head>
+  <body class="flex min-h-screen flex-col bg-night font-sans">
+    <a href="#content" class="sr-only z-[60] bg-cyan px-4 py-2 text-ink focus:not-sr-only focus:fixed focus:left-2 focus:top-2">
+      Skip to content
+    </a>
+    <Header active={active} />
+
+    <div class="mx-auto grid w-full max-w-6xl flex-1 gap-8 px-4 pb-12 pt-28 sm:pt-32 lg:grid-cols-[minmax(0,1fr)_17rem]">
+      <main id="content" class="border border-cyan bg-mist p-6 sm:p-8">
+        <h1 class="mb-6 border-b-4 border-cyan pb-4 font-serif text-3xl font-bold leading-tight text-teal-deep">
+          {heading ?? head.title}
+        </h1>
+        <slot />
+      </main>
+      <Sidebar />
+    </div>
+
+    <Footer />
+  </body>
+</html>
