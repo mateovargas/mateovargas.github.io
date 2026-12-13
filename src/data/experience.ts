@@ -79,8 +79,8 @@ export const EDUCATION: Study[] = [
 ];
 
 export const SKILLS: Record<string, string[]> = {
-  Languages: ['JavaScript', 'Python', 'Java', 'C#', 'C++', 'HTML/CSS'],
-  'Frameworks & tools': ['React', 'Node.js', 'jQuery', 'Bootstrap', 'Unity', 'Git', 'UNIX command line'],
+  Languages: ['TypeScript', 'JavaScript', 'Go', 'Python', 'Java', 'C#', 'C++', 'HTML/CSS'],
+  'Frameworks & tools': ['React', 'Node.js', 'Claude Code', 'jQuery', 'Bootstrap', 'Unity', 'Git', 'UNIX command line'],
   Data: ['MySQL', 'MongoDB', 'Google Firebase'],
   'Spoken languages': ['English', 'Spanish'],
 };
