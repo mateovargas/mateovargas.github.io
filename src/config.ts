@@ -1,8 +1,8 @@
 export const SITE = {
   name: 'Mateo Vargas',
-  tagline: 'Software developer in San Diego, building for the web and for games.',
+  tagline: 'Software engineer at Included Health, bringing AI-forward development to healthcare.',
   description:
-    'Mateo Vargas is a software developer in San Diego, California, working in web development and game programming.',
+    'Mateo Vargas is a software engineer at Included Health, with experience at Pushpay and MUFG Union Bank and a background in web and game development.',
   /**
    * Where the contact form sends messages. The old site's form was never
    * connected to anything. Paste a form-service endpoint here to turn it on
