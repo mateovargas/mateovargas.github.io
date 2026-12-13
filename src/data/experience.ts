@@ -53,6 +53,7 @@ export const EDUCATION: Study[] = [
     field: 'AI/ML Development',
     school: 'University of California, Berkeley',
     location: 'Berkeley, California',
+    years: '2025',
   },
   {
     degree: 'M.Sc.',
