@@ -22,6 +22,17 @@ const { active, heading, eyebrow, lede, ...head } = Astro.props;
 <html lang="en-US">
   <head>
     <Head {...head} />
+    <script is:inline>
+      // Apply the saved theme (or the system's) before the first paint, to avoid a flash.
+      (() => {
+        let theme;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch {}
+        theme ??= matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
   </head>
   <body class="flex min-h-screen flex-col bg-ink font-sans text-fg">
     <!-- Soft glow behind the top of every page. -->

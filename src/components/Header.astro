@@ -1,5 +1,6 @@
 ---
 import { NAV, SITE, type NavLabel } from '../config';
+import Icon from './Icon.astro';
 
 interface Props {
   active?: NavLabel;
@@ -21,22 +22,34 @@ const initials = SITE.name
       <span class="transition-colors group-hover:text-cyan">{SITE.name}</span>
     </a>
 
-    <button
-      type="button"
-      id="nav-toggle"
-      class="grid size-10 place-items-center rounded-full text-fg hover:bg-raised md:hidden"
-      aria-controls="nav-menu"
-      aria-expanded="false"
-    >
-      <span class="sr-only">Toggle navigation</span>
-      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <path d="M4 7h16M4 12h16M4 17h16"></path>
-      </svg>
-    </button>
+    <div class="flex items-center gap-1 md:order-last md:ml-2">
+      <button
+        type="button"
+        id="theme-toggle"
+        class="grid size-10 place-items-center rounded-full text-muted transition-colors hover:bg-raised hover:text-cyan"
+        aria-label="Switch to light mode"
+        title="Switch theme"
+      >
+        <Icon name="weather-sunny" class="size-5 light:hidden" />
+        <Icon name="weather-night" class="hidden size-5 light:block" />
+      </button>
+      <button
+        type="button"
+        id="nav-toggle"
+        class="grid size-10 place-items-center rounded-full text-fg hover:bg-raised md:hidden"
+        aria-controls="nav-menu"
+        aria-expanded="false"
+      >
+        <span class="sr-only">Toggle navigation</span>
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
 
     <ul
       id="nav-menu"
-      class="absolute inset-x-0 top-16 hidden flex-col gap-1 border-b border-line bg-ink p-3 shadow-2xl md:static md:flex md:flex-row md:items-center md:border-0 md:bg-transparent md:p-0"
+      class="absolute inset-x-0 top-16 hidden flex-col gap-1 border-b border-line bg-ink p-3 shadow-2xl md:static md:shadow-none md:flex md:flex-row md:items-center md:border-0 md:bg-transparent md:p-0"
     >
       {
         NAV.map(({ href, label }) => (
@@ -68,4 +81,22 @@ const initials = SITE.name
   };
   toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
   document.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false));
+
+  const themeToggle = document.getElementById('theme-toggle')!;
+  const root = document.documentElement;
+  const label = () =>
+    themeToggle.setAttribute('aria-label', `Switch to ${root.dataset.theme === 'light' ? 'dark' : 'light'} mode`);
+  label();
+  themeToggle.addEventListener('click', () => {
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    const apply = () => {
+      root.dataset.theme = next;
+      label();
+    };
+    // Cross-fade the whole page where supported.
+    document.startViewTransition ? document.startViewTransition(apply) : apply();
+    try {
+      localStorage.setItem('theme', next);
+    } catch {}
+  });
 </script>

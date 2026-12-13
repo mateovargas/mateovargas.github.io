@@ -25,6 +25,22 @@
   --font-pixel: 'eight-bit', ui-monospace, monospace;
 }
 
+/* `light:` styles apply when the visitor picks the light theme. */
+@custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
+
+/* Light theme: the same tokens, swapped. Every utility reads these variables, so nothing else changes. */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-ink: #f6f8fa;
+  --color-surface: #ffffff;
+  --color-raised: #e9eef1;
+  --color-line: #dbe2e7;
+  --color-fg: #111827;
+  --color-muted: #4b5563;
+  --color-cyan: #0b7a74;
+  --color-teal: #2f8f8a;
+}
+
 @font-face {
   font-family: 'eight-bit';
   src: url('/fonts/eight-bit.ttf') format('truetype');
@@ -40,6 +56,7 @@
   html {
     scroll-padding-top: 6rem;
     color-scheme: dark;
+    transition: background-color 0.2s;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -76,7 +93,7 @@
   @apply inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition duration-200 disabled:pointer-events-none disabled:opacity-60;
 }
 @utility btn-primary {
-  @apply btn bg-cyan text-ink hover:bg-white hover:shadow-[0_0_24px_-4px_var(--color-cyan)];
+  @apply btn bg-cyan text-ink hover:brightness-110 hover:shadow-[0_0_24px_-4px_var(--color-cyan)];
 }
 @utility btn-ghost {
   @apply btn border border-line text-fg hover:border-cyan/60 hover:text-cyan;
