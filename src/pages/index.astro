@@ -1,36 +1,79 @@
 ---
 import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ExternalLink from '../components/ExternalLink.astro';
+import Icon from '../components/Icon.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import { SITE } from '../config';
 import me from '../assets/images/me.jpg';
+
+const featured = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
 ---
 
-<BaseLayout title="Mateo Vargas" heading="About Me" active="About">
-  <div class="prose-site">
-    <Image
-      src={me}
-      alt="Mateo Vargas"
-      width={200}
-      densities={[1, 2]}
-      loading="eager"
-      class="mb-4 w-full sm:float-left sm:mr-6 sm:mt-2 sm:w-[200px]"
-    />
-    <p>
-      Mateo Vargas is a software developer in San Diego, California. He obtained his Bachelor of Science in Cognitive
-      Science with an emphasis in Neuroscience from the University of California, San Diego, and minored in Computer
-      Science. He then spent time working as a network engineer for
-      <ExternalLink href="http://www.core-group.com/">The Core Group</ExternalLink> in Long Beach, California. He later
-      completed his Master of Science in Computer Science at the University of Edinburgh in the United Kingdom. He has
-      worked in game programming and web development. If you are interested in more, please feel free to download
-      Mateo's <a href="/documents/cv.pdf" download="mateo_vargas_cv.pdf">curriculum vitae</a>.
-    </p>
-    <p>
-      An avid gamer, Mateo spends much of his time outside of work playing both video and table-top games with friends
-      and writes about his experiences. His written work has been featured at
-      <ExternalLink href="http://playwrite.com.au/dark-souls-and-life-lessons-from-lordran-and-beyond/">playwrite.com.au</ExternalLink>.
-      Additionally, he has a passion for photography and travel, which he pursues when he is able. His
-      <a href="/photography.html">photography</a> has been posted on
-      <ExternalLink href="https://kotaku.com/holyrood-abbey-edinburgh-scotland-by-mateo-vargas-j-1800671707">kotaku.com</ExternalLink>.
-    </p>
-  </div>
+<BaseLayout title="Mateo Vargas" heading={false} active="About">
+  <!-- Hero -->
+  <section class="grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_auto]">
+    <div>
+      <p class="eyebrow mb-4">Hi, I'm</p>
+      <h1 class="font-display text-5xl font-semibold tracking-tight text-fg sm:text-7xl">{SITE.name}</h1>
+      <p class="mt-6 max-w-xl text-xl text-pretty text-muted">{SITE.tagline}</p>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href="/portfolio.html" class="btn-primary">
+          See my work <Icon name="arrow-right" class="size-4" />
+        </a>
+        <a href="/documents/cv.pdf" download="mateo_vargas_cv.pdf" class="btn-ghost">
+          <Icon name="download" class="size-4" /> Download CV
+        </a>
+        <SocialLinks class="ml-1" />
+      </div>
+    </div>
+    <div class="relative mx-auto w-56 sm:w-64 md:w-72">
+      <div aria-hidden="true" class="absolute -inset-3 rotate-3 rounded-3xl bg-gradient-to-br from-cyan/40 to-teal-deep/10 blur-sm"></div>
+      <Image
+        src={me}
+        alt="Mateo Vargas"
+        width={288}
+        densities={[1, 2]}
+        loading="eager"
+        class="relative aspect-square rounded-3xl border border-line object-cover"
+      />
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="mt-24 grid gap-8 md:grid-cols-[12rem_minmax(0,1fr)]" aria-labelledby="about">
+    <h2 id="about" class="eyebrow md:pt-2">About me</h2>
+    <div class="prose-site">
+      <p>
+        I'm a software developer in San Diego, California. I earned a <strong>B.S. in Cognitive Science</strong>, with
+        an emphasis in Neuroscience and a minor in Computer Science, from the University of California, San Diego. I
+        then worked as a network engineer for
+        <ExternalLink href="http://www.core-group.com/">The Core Group</ExternalLink> in Long Beach, before completing an
+        <strong>M.Sc. in Computer Science</strong> at the University of Edinburgh. Since then I've worked in game
+        programming and web development.
+      </p>
+      <p>
+        Outside of work I'm an avid gamer, playing both video and table-top games with friends and writing about the
+        experience; my writing has been featured on
+        <ExternalLink href="http://playwrite.com.au/dark-souls-and-life-lessons-from-lordran-and-beyond/">playwrite.com.au</ExternalLink>.
+        I also love travel and <a href="/photography.html">photography</a>, and my photos have been posted on
+        <ExternalLink href="https://kotaku.com/holyrood-abbey-edinburgh-scotland-by-mateo-vargas-j-1800671707">kotaku.com</ExternalLink>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Featured work -->
+  <section class="mt-24" aria-labelledby="featured">
+    <div class="mb-8 flex items-end justify-between gap-4">
+      <h2 id="featured" class="font-display text-3xl font-semibold tracking-tight">Featured work</h2>
+      <a href="/portfolio.html" class="inline-flex items-center gap-1 text-sm font-medium text-muted hover:text-cyan">
+        All projects <Icon name="arrow-right" class="size-4" />
+      </a>
+    </div>
+    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {featured.map((project) => <ProjectCard project={project} />)}
+    </ul>
+  </section>
 </BaseLayout>

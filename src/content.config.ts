@@ -13,6 +13,8 @@ const projects = defineCollection({
       coverAlt: z.string(),
       /** Lower numbers show first. */
       order: z.number(),
+      /** Shown as a tag on the card and used by the portfolio filter. */
+      kind: z.enum(['Game', 'Web app', 'CLI']),
       /** Set when the hosted demo is gone; the card then says so. */
       offline: z.boolean().default(false),
     }),

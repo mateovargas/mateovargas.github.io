@@ -1,9 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
 ---
 
-<BaseLayout title="Page not found">
-  <div class="prose-site">
-    <p>Sorry, that page doesn't exist. Head back to the <a href="/">home page</a> or browse the <a href="/portfolio.html">portfolio</a>.</p>
+<BaseLayout title="Page not found" eyebrow="404" heading="This page wandered off" lede="Sorry, that page doesn't exist.">
+  <div class="flex flex-wrap gap-3">
+    <a href="/" class="btn-primary">Back home <Icon name="arrow-right" class="size-4" /></a>
+    <a href="/portfolio.html" class="btn-ghost">Browse the portfolio</a>
   </div>
 </BaseLayout>

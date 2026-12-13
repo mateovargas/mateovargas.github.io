@@ -4,10 +4,55 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const kinds = ['All', ...new Set(projects.map((p) => p.data.kind))];
+const count = (kind: string) => (kind === 'All' ? projects.length : projects.filter((p) => p.data.kind === kind).length);
 ---
 
-<BaseLayout title="Portfolio" active="Portfolio" description="Games, web apps and command-line tools by Mateo Vargas.">
-  <ul class="grid gap-6 sm:grid-cols-2">
+<BaseLayout
+  title="Portfolio"
+  active="Portfolio"
+  eyebrow="Portfolio"
+  heading="Things I've built"
+  lede="Games, web apps and command-line tools, from my M.Sc. dissertation to small experiments."
+  description="Games, web apps and command-line tools by Mateo Vargas."
+>
+  <div class="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+    {
+      kinds.map((kind, i) => (
+        <button
+          type="button"
+          data-filter={kind}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+          class="rounded-full border border-line px-4 py-1.5 text-sm font-medium text-muted transition-colors hover:border-cyan/50 hover:text-fg aria-pressed:border-cyan aria-pressed:bg-cyan aria-pressed:text-ink"
+        >
+          {kind} <span class="opacity-60">{count(kind)}</span>
+        </button>
+      ))
+    }
+  </div>
+
+  <ul id="projects" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
     {projects.map((project) => <ProjectCard project={project} />)}
   </ul>
+
+  <p class="mt-12 text-muted">
+    Looking for something else? I also take <a href="/photography.html" class="text-fg underline decoration-cyan/50 underline-offset-4 hover:text-cyan">photographs</a>.
+  </p>
 </BaseLayout>
+
+<script>
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('#projects > li')];
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const kind = button.dataset.filter;
+      const apply = () => {
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+        cards.forEach((card) => (card.hidden = kind !== 'All' && card.dataset.kind !== kind));
+      };
+      // Animate the reflow where the browser supports it.
+      document.startViewTransition ? document.startViewTransition(apply) : apply();
+    });
+  }
+</script>

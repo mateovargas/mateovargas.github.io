@@ -1,0 +1,23 @@
+---
+// Inline SVG icons from Material Design Icons, read at build time (no runtime cost).
+import mdi from '@iconify-json/mdi/icons.json';
+
+interface Props {
+  name: keyof typeof mdi.icons;
+  class?: string;
+  /** Accessible name. Leave empty for decorative icons. */
+  label?: string;
+}
+const { name, class: className = 'size-5', label } = Astro.props;
+const body = mdi.icons[name].body;
+---
+
+<svg
+  viewBox="0 0 24 24"
+  class={className}
+  fill="currentColor"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  set:html={body}
+/>

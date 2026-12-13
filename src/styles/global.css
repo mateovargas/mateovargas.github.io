@@ -1,16 +1,27 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/space-grotesk';
 
 @theme {
+  /* Surfaces, darkest to lightest. */
   --color-ink: #0b0c10;
+  --color-surface: #12151c;
+  --color-raised: #1a1f29;
+  --color-line: #262c38;
   --color-night: #1f2833;
+
+  /* Text. */
+  --color-fg: #e6e8eb;
+  --color-muted: #9aa3ae;
   --color-mist: #c5c6c7;
+
+  /* Brand accent, kept from the original site. */
   --color-cyan: #66fcf1;
   --color-teal: #45a29e;
   --color-teal-deep: #1d5754;
-  --color-link: #174744;
 
-  --font-serif: Georgia, 'Times New Roman', Times, serif;
-  --font-sans: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-pixel: 'eight-bit', ui-monospace, monospace;
 }
 
@@ -20,31 +31,62 @@
   font-display: swap;
 }
 
+/* Smooth cross-fade between pages in browsers that support it; no JavaScript involved. */
+@view-transition {
+  navigation: auto;
+}
+
 @layer base {
   html {
     scroll-padding-top: 6rem;
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-cyan) 35%, transparent);
+    color: var(--color-fg);
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-cyan);
-    outline-offset: 2px;
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 }
 
-/* Running text inside the light content panels. */
 @layer components {
+  /* Running text. */
   .prose-site {
-    @apply text-lg leading-8 text-night;
+    @apply max-w-prose text-lg leading-8 text-muted;
   }
   .prose-site p + p {
-    @apply mt-5;
+    @apply mt-6;
+  }
+  .prose-site strong {
+    @apply font-semibold text-fg;
   }
   .prose-site a {
-    @apply font-semibold text-link underline decoration-teal decoration-2 underline-offset-2 hover:text-teal-deep hover:decoration-cyan;
+    @apply font-medium text-fg underline decoration-cyan/50 decoration-2 underline-offset-4 transition-colors hover:text-cyan hover:decoration-cyan;
   }
-  .prose-site blockquote {
-    @apply border-l-4 border-cyan pl-5 italic;
-  }
+}
+
+/* Buttons, panels and labels. Declared as utilities so variants (hover:, sm:) work on them. */
+@utility btn {
+  @apply inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition duration-200 disabled:pointer-events-none disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply btn bg-cyan text-ink hover:bg-white hover:shadow-[0_0_24px_-4px_var(--color-cyan)];
+}
+@utility btn-ghost {
+  @apply btn border border-line text-fg hover:border-cyan/60 hover:text-cyan;
+}
+/* A rounded panel on the page background. */
+@utility card {
+  @apply rounded-2xl border border-line bg-surface;
+}
+@utility eyebrow {
+  @apply font-display text-sm font-medium tracking-widest text-cyan uppercase;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -54,5 +96,8 @@
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  @view-transition {
+    navigation: none;
   }
 }

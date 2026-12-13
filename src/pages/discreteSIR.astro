@@ -8,25 +8,26 @@ import gameTwo from '../assets/images/gametwo.png';
 
 <BaseLayout
   title="Dissertation"
+  eyebrow="M.Sc. dissertation · Unity · 2017"
   heading="Discrete SIR Games for Understanding Epidemics"
   active="Portfolio"
   description="Xenoplague: a Unity game built for an MSc dissertation at the University of Edinburgh to teach the SIR model of epidemics."
   image={game}
 >
-  <div class="prose-site space-y-6">
+  <div class="space-y-10">
     <iframe
       src="https://itch.io/embed-upload/649933?color=333333"
       title="Playable Xenoplague prototype on itch.io"
       allowfullscreen
       loading="lazy"
-      class="aspect-[10/9] w-full max-w-[500px] border-0 bg-ink"></iframe>
+      class="card aspect-[10/9] w-full max-w-[500px]"></iframe>
 
     <div class="grid gap-4 sm:grid-cols-2">
-      <Image src={game} alt="Xenoplague gameplay screenshot" widths={[400, 800]} sizes="(min-width: 640px) 50vw, 100vw" />
-      <Image src={gameTwo} alt="Xenoplague infection spread screenshot" widths={[400, 800]} sizes="(min-width: 640px) 50vw, 100vw" />
+      <Image class="card" src={game} alt="Xenoplague gameplay screenshot" widths={[400, 800]} sizes="(min-width: 640px) 50vw, 100vw" />
+      <Image class="card" src={gameTwo} alt="Xenoplague infection spread screenshot" widths={[400, 800]} sizes="(min-width: 640px) 50vw, 100vw" />
     </div>
 
-    <div>
+    <div class="prose-site">
       <p>
         This project was completed under the requirements for graduation with a Master of Science in Computer Science at
         the University of Edinburgh and was submitted on August 15th, 2017. As of October 20th, 2017, it has been

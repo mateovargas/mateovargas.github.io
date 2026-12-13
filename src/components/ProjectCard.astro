@@ -1,32 +1,49 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
 
 interface Props {
   project: CollectionEntry<'projects'>;
 }
-const { title, href, cover, coverAlt, offline } = Astro.props.project.data;
+const { title, href, cover, coverAlt, offline, kind } = Astro.props.project.data;
 const external = /^https?:\/\//.test(href);
+const onGitHub = href.includes('github.com/');
+const action = offline ? 'Demo no longer hosted' : onGitHub ? 'View source' : external ? 'Open demo' : 'Play / read more';
 ---
 
-<li>
+<li data-kind={kind}>
   <a
     href={href}
     target={external ? '_blank' : undefined}
     rel={external ? 'noopener noreferrer' : undefined}
-    class="group relative block aspect-4/3 overflow-hidden border border-ink/20 bg-ink"
+    class="card group flex h-full flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:border-cyan/40 hover:shadow-[0_20px_40px_-20px_color-mix(in_oklab,var(--color-cyan)_35%,transparent)]"
   >
-    <Image
-      src={cover}
-      alt={coverAlt}
-      widths={[320, 480, 640]}
-      sizes="(min-width: 640px) 320px, 100vw"
-      class="h-full w-full object-cover opacity-80 transition duration-300 group-hover:scale-105 group-hover:opacity-100"
-    />
-    <span class="absolute inset-x-0 bottom-0 bg-teal-deep/95 px-4 py-3 text-center font-serif text-lg text-white">
-      {title}
-      {offline && <span class="block text-sm text-mist">Demo no longer hosted</span>}
+    <div class="relative aspect-16/10 overflow-hidden bg-ink">
+      <Image
+        src={cover}
+        alt={coverAlt}
+        widths={[360, 540, 720]}
+        sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 100vw"
+        class:list={[
+          'h-full w-full object-cover transition duration-500 group-hover:scale-105',
+          offline && 'grayscale-[60%]',
+        ]}
+      />
+      <span class="absolute left-3 top-3 rounded-full bg-ink/80 px-2.5 py-1 text-xs font-medium text-fg backdrop-blur">
+        {kind}
+      </span>
+    </div>
+    <div class="flex flex-1 items-end justify-between gap-3 p-5 [&>div]:self-start">
+      <div>
+        <h3 class="font-display text-lg font-semibold leading-snug text-fg group-hover:text-cyan">{title}</h3>
+        <p class="mt-1 text-sm text-muted">{action}</p>
+      </div>
+      <Icon
+        name={external ? 'arrow-top-right' : 'arrow-right'}
+        class="size-5 shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:text-cyan"
+      />
       {external && <span class="sr-only">(opens in a new tab)</span>}
-    </span>
+    </div>
   </a>
 </li>
