@@ -72,7 +72,7 @@ import { EDUCATION, ROLES, SKILLS } from '../data/experience';
             <li class="card p-5">
               <div class="flex flex-wrap items-baseline justify-between gap-x-4">
                 <h3 class="font-semibold text-fg">{study.school}</h3>
-                <span class="text-sm tabular-nums text-muted">{study.years}</span>
+                {study.years && <span class="text-sm tabular-nums text-muted">{study.years}</span>}
               </div>
               <p class="mt-1 text-muted">
                 <span class="text-fg">{study.degree}</span>, {study.field}

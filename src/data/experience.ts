@@ -44,10 +44,16 @@ export interface Study {
   field: string;
   school: string;
   location: string;
-  years: string;
+  years?: string;
 }
 
 export const EDUCATION: Study[] = [
+  {
+    degree: 'Certificate',
+    field: 'AI/ML Development',
+    school: 'University of California, Berkeley',
+    location: 'Berkeley, California',
+  },
   {
     degree: 'M.Sc.',
     field: 'Computer Science',
