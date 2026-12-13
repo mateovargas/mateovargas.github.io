@@ -1,5 +1,6 @@
 export const SITE = {
   name: 'Mateo Vargas',
+  tagline: 'Software developer in San Diego, building for the web and for games.',
   description:
     'Mateo Vargas is a software developer in San Diego, California, working in web development and game programming.',
   /**
@@ -12,6 +13,7 @@ export const SITE = {
 
 export const NAV = [
   { href: '/', label: 'About' },
+  { href: '/experience.html', label: 'Experience' },
   { href: '/portfolio.html', label: 'Portfolio' },
   { href: '/contact.html', label: 'Contact' },
   { href: '/references.html', label: 'References' },
@@ -22,5 +24,5 @@ export type NavLabel = (typeof NAV)[number]['label'];
 export const SOCIALS = [
   { href: 'https://github.com/mateovargas', label: 'GitHub', icon: 'github' },
   { href: 'https://www.linkedin.com/in/mateo-vargas-03896189/', label: 'LinkedIn', icon: 'linkedin' },
-  { href: 'https://stackoverflow.com/users/8803156/matvargas', label: 'Stack Overflow', icon: 'stackoverflow' },
+  { href: 'https://stackoverflow.com/users/8803156/matvargas', label: 'Stack Overflow', icon: 'stack-overflow' },
 ] as const;

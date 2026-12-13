@@ -18,8 +18,8 @@ const photos = [
 ];
 ---
 
-<BaseLayout title="Photography" active="Portfolio" description="Travel photography by Mateo Vargas." image={iceland}>
-  <section class="relative" aria-roledescription="carousel" aria-label="Photographs">
+<BaseLayout title="Photography" active="Portfolio" eyebrow="Photography" heading="Places I’ve been" lede="A few favorites from travels in Iceland, Scotland and the Netherlands, and from home in San Diego." description="Travel photography by Mateo Vargas." image={iceland}>
+  <section class="card relative overflow-hidden" aria-roledescription="carousel" aria-label="Photographs">
     <ol id="slides" class="flex snap-x snap-mandatory overflow-x-auto scroll-smooth bg-ink [scrollbar-width:none]">
       {
         photos.map((photo, i) => (
@@ -37,8 +37,8 @@ const photos = [
                 loading={i === 0 ? 'eager' : 'lazy'}
                 class="aspect-[3/2] w-full object-cover"
               />
-              <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 to-transparent px-6 pb-10 pt-12 text-center text-white">
-                <span class="block font-serif text-2xl">{photo.title}</span>
+              <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-6 pb-10 pt-12 text-center text-white">
+                <span class="block font-display text-2xl font-semibold">{photo.title}</span>
                 <span class="text-base">{photo.caption}</span>
               </figcaption>
             </figure>
@@ -69,7 +69,7 @@ const photos = [
 <style>
   @reference '../styles/global.css';
   .carousel-btn {
-    @apply absolute top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-ink/60 text-3xl leading-none text-white transition-colors hover:bg-cyan hover:text-ink;
+    @apply absolute top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-black/50 text-3xl leading-none text-white transition-colors backdrop-blur hover:bg-white hover:text-black;
   }
   #slides::-webkit-scrollbar {
     display: none;

@@ -1,0 +1,26 @@
+---
+import { SOCIALS } from '../config';
+import ExternalLink from './ExternalLink.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<ul class:list={['flex items-center gap-1', className]}>
+  {
+    SOCIALS.map(({ href, label, icon }) => (
+      <li>
+        <ExternalLink
+          href={href}
+          class="grid size-10 place-items-center rounded-full text-muted transition-colors hover:bg-raised hover:text-cyan"
+          title={label}
+        >
+          <Icon name={icon} label={label} class="size-5" />
+        </ExternalLink>
+      </li>
+    ))
+  }
+</ul>

@@ -1,8 +1,12 @@
 ---
 import { SITE } from '../config';
+import SocialLinks from './SocialLinks.astro';
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t-8 border-cyan bg-ink py-8 text-center text-sm text-white">
-  Copyright &copy; 2017&ndash;{year} {SITE.name}
+<footer class="border-t border-line">
+  <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-5 py-8 text-sm text-muted sm:flex-row sm:px-8">
+    <p>&copy; 2017&ndash;{year} {SITE.name}</p>
+    <SocialLinks />
+  </div>
 </footer>
