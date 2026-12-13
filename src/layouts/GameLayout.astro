@@ -1,0 +1,19 @@
+---
+import Head, { type Props as HeadProps } from '../components/Head.astro';
+
+type Props = HeadProps & { bodyClass?: string; bodyStyle?: string };
+const { bodyClass, bodyStyle, ...head } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <Head {...head} />
+  </head>
+  <body class={bodyClass} style={bodyStyle}>
+    <a href="/portfolio.html" class="fixed left-3 top-3 z-10 bg-ink/80 px-3 py-1.5 font-sans text-sm text-white hover:text-cyan">
+      &larr; Portfolio
+    </a>
+    <slot />
+  </body>
+</html>

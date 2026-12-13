@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { title, href, cover, coverAlt, offline } = Astro.props.project.data;
+const external = /^https?:\/\//.test(href);
+---
+
+<li>
+  <a
+    href={href}
+    target={external ? '_blank' : undefined}
+    rel={external ? 'noopener noreferrer' : undefined}
+    class="group relative block aspect-4/3 overflow-hidden border border-ink/20 bg-ink"
+  >
+    <Image
+      src={cover}
+      alt={coverAlt}
+      widths={[320, 480, 640]}
+      sizes="(min-width: 640px) 320px, 100vw"
+      class="h-full w-full object-cover opacity-80 transition duration-300 group-hover:scale-105 group-hover:opacity-100"
+    />
+    <span class="absolute inset-x-0 bottom-0 bg-teal-deep/95 px-4 py-3 text-center font-serif text-lg text-white">
+      {title}
+      {offline && <span class="block text-sm text-mist">Demo no longer hosted</span>}
+      {external && <span class="sr-only">(opens in a new tab)</span>}
+    </span>
+  </a>
+</li>

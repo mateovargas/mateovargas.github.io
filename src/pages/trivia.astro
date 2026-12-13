@@ -1,0 +1,53 @@
+---
+import { getImage } from 'astro:assets';
+import GameLayout from '../layouts/GameLayout.astro';
+import background from '../assets/images/picture.jpg';
+import cover from '../assets/images/trivia.jpg';
+
+const bg = await getImage({ src: background, width: 1920, format: 'webp' });
+---
+
+<GameLayout
+  title="Trivia"
+  description="Totally Trivia Time: ten questions, ten seconds each."
+  image={cover}
+  bodyClass="grid min-h-screen place-items-center bg-cover bg-center bg-fixed p-4 text-center"
+  bodyStyle={`background-image: url(${bg.src})`}
+>
+  <main id="trivia" class="my-16 w-full max-w-3xl border-[10px] border-white bg-yellow-300 p-6 font-mono text-ink sm:p-10">
+    <h1 class="mb-6 text-3xl font-bold sm:text-4xl">TOTALLY TRIVIA TIME!</h1>
+
+    <div data-stats hidden class="mb-4 flex flex-wrap justify-center gap-x-8 text-xl font-bold" aria-live="polite">
+      <span data-time></span>
+      <span data-correct></span>
+      <span data-incorrect></span>
+    </div>
+
+    <section data-question-view hidden>
+      <h2 data-question class="mb-6 text-2xl font-bold" aria-live="polite"></h2>
+      <div data-answers class="grid gap-3 sm:grid-cols-2"></div>
+    </section>
+
+    <section data-end hidden class="space-y-3 text-2xl font-bold" aria-live="polite">
+      <h2 data-end-correct></h2>
+      <h2 data-end-incorrect></h2>
+      <h2>Thank you for playing!</h2>
+    </section>
+
+    <button type="button" data-start class="mt-6 border-4 border-ink px-8 py-3 text-2xl font-bold hover:bg-ink hover:text-yellow-300">
+      Click here to start
+    </button>
+  </main>
+</GameLayout>
+
+<style>
+  @reference '../styles/global.css';
+  [data-answers] :global(button) {
+    @apply border-4 border-ink bg-white/60 px-4 py-4 text-2xl font-bold transition-colors hover:bg-ink hover:text-yellow-300;
+  }
+</style>
+
+<script>
+  import { initTrivia } from '../scripts/trivia';
+  initTrivia(document.getElementById('trivia')!);
+</script>
